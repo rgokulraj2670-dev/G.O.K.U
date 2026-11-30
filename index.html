@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02060d">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>JARVIS 2.0</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #02060d;
+  color: #8deaff;
+  font-family: 'Orbitron', Arial, sans-serif;
+}
+
+.app {
+  max-width: 650px;
+  margin: auto;
+}
+
+/* ---------- TOP BAR ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 5px 22px;
+  border-bottom: 1px solid #15506c;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-shadow: 0 0 15px #00bfff;
+}
+
+.subtitle,
+.section-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #599db5;
+  margin-top: 8px;
+}
+
+.online {
+  font-size: 10px;
+  color: #50ffad;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  background: #50ffad;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #50ffad;
+}
+
+/* ---------- PANELS ---------- */
+
+.panel {
+  margin-top: 17px;
+  padding: 20px;
+  border: 1px solid #14516d;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #091b2a, #030a12);
+  box-shadow: 0 0 18px #00618a22;
+}
+
+/* ---------- CLOCK ---------- */
+
+#clock {
+  font-size: clamp(24px, 7vw, 34px);
+  letter-spacing: 3px;
+  margin-top: 14px;
+  text-shadow: 0 0 15px #00aaff;
+}
+
+#date {
+  margin-top: 9px;
+  font-size: 10px;
+  color: #639bb0;
+  letter-spacing: 2px;
+}
+
+/* ---------- ARC REACTOR ---------- */
+
+.reactor-panel {
+  text-align: center;
+}
+
+.reactor {
+  width: 180px;
+  height: 180px;
+  position: relative;
+  margin: 28px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ring-one {
+  width: 175px;
+  height: 175px;
+  border: 2px solid #24caff;
+  box-shadow: 0 0 20px #00aaff;
+  animation: pulse 3s infinite;
+}
+
+.ring-two {
+  width: 140px;
+  height: 140px;
+  border: 2px dashed #62e8ff;
+  animation: rotate 12s linear infinite;
+}
+
+.ring-three {
+  width: 105px;
+  height: 105px;
+  border: 2px solid #1687b7;
+  border-left-color: transparent;
+  animation: rotate 5s linear infinite reverse;
+}
+
+.reactor-core {
+  width: 52px;
+  height: 52px;
+  background: #7ceeff;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #00cfff;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 40px #00aaff; }
+}
+
+.system-status {
+  font-size: 10px;
+  color: #54ffb1;
+  letter-spacing: 2px;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.commands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+button {
+  min-height: 52px;
+  padding: 10px 5px;
+  color: #8deaff;
+  background: #09263a;
+  border: 1px solid #18799e;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  box-shadow: 0 0 12px #008bc5;
+}
+
+button:active {
+  background: #14638a;
+  box-shadow: 0 0 20px #00aaff;
+  transform: scale(.97);
+}
+
+/* ---------- RESPONSE ---------- */
+
+.response-panel {
+  min-height: 125px;
+}
+
+#output {
+  margin-top: 20px;
+  color: #a7d9e8;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  margin: 30px 0;
+  color: #47849c;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+footer div {
+  margin-top: 8px;
+  font-size: 8px;
+  color: #31566b;
+}
+
+/* ---------- 3D EARTH ---------- */
+
+.earth-panel {
+  text-align: center;
+  overflow: hidden;
+}
+
+#earth-container {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  margin: 15px auto;
+  border-radius: 10px;
+  background: radial-gradient(circle, #092b45 0%, #030912 70%);
+  touch-action: none;
+}
+
+#earth-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#earth-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #70dcff;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.earth-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#earth-status {
+  margin-top: 16px;
+  font-size: 9px;
+}
+
+/* ---------- VISION SYSTEM ---------- */
+
+.camera-frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 240px;
+  background: #020812;
+  border: 1px solid #14769b;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+#cameraFeed {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  background: #020812;
+}
+
+#cameraPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #65dfff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.camera-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  color: #64eaff;
+  font-size: 9px;
+  letter-spacing: 2px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#gestureStatus,
+#gestureOutput,
+#voiceStatus,
+#voiceHeard {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #71dfff;
+  margin: 15px 0;
+}
+
+.vision-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+/* ---------- VOICE ---------- */
+
+.voice-circle {
+  width: 85px;
+  height: 85px;
+  border: 2px solid #26cfff;
+  border-radius: 50%;
+  margin: 25px auto;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  color: #7deaff;
+  box-shadow: 0 0 25px #009dff66;
+}
+
+.voice-circle.speaking {
+  animation: voicePulse 1s infinite alternate;
+}
+
+@keyframes voicePulse {
+  from {
+    box-shadow: 0 0 10px #00bfff;
+    transform: scale(1);
+  }
+  to {
+    box-shadow: 0 0 35px #00bfff;
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- VOICE COMMANDS ---------- */
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+button.listening {
+  background: #0d4a63;
+  border-color: #50ffad;
+  color: #50ffad;
+  animation: listenPulse 1.2s infinite alternate;
+}
+
+@keyframes listenPulse {
+  from { box-shadow: 0 0 6px #50ffad66; }
+  to   { box-shadow: 0 0 22px #50ffad; }
+}
+
+#voiceHeard {
+  font-size: 9px;
+  color: #8fd3e6;
+  min-height: 14px;
+}
+
+/* ---------- HAND OVERLAY + GESTURE GUIDE ---------- */
+
+#handCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.gesture-guide {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.gesture-guide div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid #12425a;
+  border-radius: 6px;
+  background: #061827;
+}
+
+.gesture-guide b {
+  color: #8deaff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gesture-guide span {
+  color: #639bb0;
+  text-align: right;
+}
+
+/* ---------- LIVE SEISMIC PANEL ---------- */
+
+#quakeSummary {
+  margin-top: 16px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #71dfff;
+}
+
+#quakeUpdated {
+  margin-top: 6px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #47849c;
+}
+
+.quake-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.quake-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  text-align: left;
+  letter-spacing: 0;
+}
+
+.quake-mag {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.quake-place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #a7d9e8;
+}
+
+.quake-time {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #639bb0;
+  white-space: nowrap;
+}
+
+.quake-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #639bb0;
+}
+
+.lg {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.lg-low  { background: #ffd84a; }
+.lg-mid  { background: #ff8a2a; }
+.lg-high { background: #ff3b3b; }
+
+/* ---------- SMALL SCREENS ---------- */
+
+@media (max-width: 380px) {
+  body { padding: 10px; }
+  .brand { font-size: 20px; }
+  .panel { padding: 15px; }
+  button { font-size: 9px; }
+  .camera-frame { height: 200px; }
+}
+
+</style>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <header class="topbar">
+      <div>
+        <div class="brand">J.A.R.V.I.S.</div>
+        <div class="subtitle">PERSONAL AI SYSTEM</div>
+      </div>
+      <div class="online"><span class="dot"></span> ONLINE</div>
+    </header>
+
+    <!-- GLOBAL MONITORING -->
+    <section class="panel earth-panel">
+      <div class="section-label">GLOBAL MONITORING</div>
+
+      <div id="earth-container">
+        <div id="earth-loading">INITIALIZING EARTH...</div>
+      </div>
+
+      <div class="earth-controls">
+        <button id="rotate-earth">⟳ AUTO ROTATE</button>
+        <button id="reset-earth">⌖ RESET VIEW</button>
+      </div>
+
+      <div class="system-status" id="earth-status">EARTH MODULE STANDBY</div>
+    </section>
+
+    <!-- LIVE SEISMIC DATA -->
+    <section class="panel quake-panel">
+      <div class="section-label">LIVE SEISMIC ACTIVITY · USGS</div>
+
+      <div id="quakeSummary">CONNECTING TO USGS...</div>
+      <div id="quakeUpdated">&nbsp;</div>
+
+      <div id="quakeList" class="quake-list"></div>
+
+      <div class="vision-buttons">
+        <button id="quakeRefresh">⟳ REFRESH DATA</button>
+        <button id="quakeToggle">◉ HIDE MARKERS</button>
+      </div>
+
+      <div class="quake-legend">
+        <span><i class="lg lg-low"></i>M2.5-3.5</span>
+        <span><i class="lg lg-mid"></i>M3.5-5</span>
+        <span><i class="lg lg-high"></i>M5+</span>
+      </div>
+    </section>
+
+    <!-- VISION MODULE -->
+    <section class="panel vision-panel">
+      <div class="section-label">VISION &amp; GESTURE CONTROL</div>
+
+      <div class="camera-frame">
+        <video id="cameraFeed" autoplay playsinline muted></video>
+        <canvas id="handCanvas"></canvas>
+
+        <div id="cameraPlaceholder">CAMERA STANDBY</div>
+
+        <div class="camera-overlay">
+          <span>LIVE CAMERA</span>
+          <span id="visionIndicator">OFFLINE</span>
+        </div>
+      </div>
+
+      <div id="gestureStatus">WAITING FOR CAMERA ACTIVATION</div>
+
+      <div class="vision-buttons">
+        <button id="startCamera">◉ ACTIVATE CAMERA</button>
+        <button id="stopCamera">■ STOP CAMERA</button>
+      </div>
+
+      <div class="section-label">DETECTED GESTURE</div>
+      <div id="gestureOutput">No gesture detected</div>
+
+      <div class="gesture-guide">
+        <div><b>✋ OPEN PALM</b><span>Move to spin the Earth</span></div>
+        <div><b>✊ FIST</b><span>Pause or resume rotation</span></div>
+        <div><b>🤏 PINCH</b><span>Move up to zoom in, down to zoom out</span></div>
+        <div><b>✌ PEACE</b><span>Reset the view</span></div>
+        <div><b>🙌 TWO HANDS</b><span>Spread apart to zoom in</span></div>
+      </div>
+    </section>
+
+    <!-- VOICE MODULE -->
+    <section class="panel voice-panel">
+      <div class="section-label">VOICE INTERFACE</div>
+
+      <div class="voice-circle" id="voiceCircle">
+        <span>J</span>
+      </div>
+
+      <div id="voiceStatus">VOICE SYSTEM READY</div>
+
+      <div class="vision-buttons">
+        <button id="voiceToggle">🔊 ENABLE VOICE</button>
+        <button id="voiceTest">▶ TEST VOICE</button>
+        <button id="voiceListen" class="wide">🎙 START LISTENING</button>
+      </div>
+
+      <div id="voiceHeard">SAY "JARVIS, HELP" FOR COMMANDS</div>
+    </section>
+
+    <!-- CLOCK -->
+    <section class="panel welcome">
+      <div class="section-label">SYSTEM TIME</div>
+      <div id="clock">00:00:00</div>
+      <div id="date">INITIALIZING...</div>
+    </section>
+
+    <!-- ARC REACTOR -->
+    <section class="panel reactor-panel">
+      <div class="section-label">ARC REACTOR</div>
+      <div class="reactor">
+        <div class="ring ring-one"></div>
+        <div class="ring ring-two"></div>
+        <div class="ring ring-three"></div>
+        <div class="reactor-core"></div>
+      </div>
+      <div class="system-status" id="systemStatus">ALL SYSTEMS OPERATIONAL</div>
+    </section>
+
+    <!-- COMMAND CENTER -->
+    <section class="panel">
+      <div class="section-label">COMMAND CENTER</div>
+      <div class="commands">
+        <button data-command="earth">🌍 EARTH SCAN</button>
+        <button data-command="scan">⌕ SYSTEM SCAN</button>
+        <button data-command="status">◈ SYSTEM STATUS</button>
+        <button data-command="standby">◉ STANDBY</button>
+        <button data-command="reactor">⚡ REACTOR</button>
+        <button data-command="quakes">🌋 SEISMIC REPORT</button>
+        <button data-command="strongest">◎ LOCK STRONGEST</button>
+        <button data-command="help">? HELP</button>
+      </div>
+    </section>
+
+    <!-- RESPONSE -->
+    <section class="panel response-panel">
+      <div class="section-label">JARVIS RESPONSE</div>
+      <div id="output">Good day, sir. All systems are ready.</div>
+    </section>
+
+    <footer>
+      STARK INDUSTRIES
+      <div>JARVIS PROTOTYPE VERSION 2.0</div>
+    </footer>
+
+  </div>
+
+  <!-- Startup diagnostics: shows problems on screen (a phone has no console) -->
+  <script>
+    (function () {
+      var shown = false;
+
+      function show(message) {
+        var el = document.getElementById("earth-loading");
+        if (!el) return;
+        shown = true;
+        el.style.display = "grid";
+        el.style.color = "#ff9a7a";
+        el.style.padding = "0 18px";
+        el.style.textAlign = "center";
+        el.style.lineHeight = "1.6";
+        el.textContent = message;
+      }
+
+      window.addEventListener("error", function (event) {
+        // keep the FIRST problem on screen; later ones don't replace it
+        if (window.__jarvisReady || shown) return;
+
+        var target = event.target;
+        if (target && (target.src || target.href)) {
+          show("FAILED TO LOAD: " + (target.src || target.href));
+        } else {
+          var where = event.filename
+            ? " (" + event.filename.split("/").pop() + ", line " + event.lineno + ")"
+            : "";
+          show("SCRIPT ERROR: " + (event.message || "unknown error") + where);
+        }
+      }, true);
+
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          if (!window.__jarvisReady && !shown) {
+            if (!window.__jarvisLoaded) {
+              show("script.js DID NOT RUN. IT IS MISSING, CUT OFF OR AN OLD COPY.");
+            } else {
+              show("JARVIS LOADED BUT DID NOT FINISH STARTING UP.");
+            }
+          }
+        }, 2500);
+      });
+    })();
+  </script>
+
+  <!-- Three.js must load BEFORE script.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+(() => {
+  "use strict";
+
+  window.__jarvisLoaded = true;
+
+  // ==========================================
+  // JARVIS 2.0 - COMPLETE SYSTEM
+  // Step 1: voice commands
+  // Step 2: improved hand gestures
+  // Step 3: live USGS earthquake data on the globe
+  // ==========================================
+
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- Earth / 3D ----------
+  let earth = null;
+  let atmosphere = null;
+  let renderer = null;
+  let scene = null;
+  let camera = null;
+  let rotating = true;
+  let dragging = false;
+  let handControlling = false;
+  let focusTarget = null;
+
+  // ---------- Earthquakes ----------
+  let quakes = [];
+  let quakeGroup = null;
+  let quakeMarkers = [];
+  let quakeAssets = null;
+  let quakesVisible = true;
+
+  // ---------- Camera / vision ----------
+  let video = null;
+  let handCanvas = null;
+  let handCtx = null;
+  let cameraStream = null;
+  let handLandmarker = null;
+  let cameraActive = false;
+  let detecting = false;
+  let lastVideoTime = -1;
+
+  let smoothedHands = [];
+  let pinchActive = false;
+  let candidateGesture = "";
+  let candidateFrames = 0;
+  let confirmedGesture = "";
+  let lastActionTime = 0;
+  let prevPalm = null;
+  let prevTwoHandDistance = null;
+
+  // ---------- Voice ----------
+  let voiceEnabled = false;
+  let commandHandlers = {};
+  let recognition = null;
+  let wantListening = false;
+  let ignoreUntil = 0;
+
+  // ---------- Settings ----------
+  const DEFAULT_CAMERA_Z = 3.2;
+  const MIN_ZOOM = 1.7;
+  const MAX_ZOOM = 5;
+  const STABLE_FRAMES = 4;
+  const SMOOTHING = 0.55;
+  const ACTION_COOLDOWN_MS = 900;
+
+  const QUAKE_URL =
+    "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson";
+  const QUAKE_REFRESH_MS = 5 * 60 * 1000;
+
+  const TEXTURE_URLS = [
+    "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_atmos_2048.jpg",
+    "https://raw.githubusercontent.com/mrdoob/three.js/r128/examples/textures/planets/earth_atmos_2048.jpg",
+    "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"
+  ];
+
+  const HAND_CONNECTIONS = [
+    [0, 1], [1, 2], [2, 3], [3, 4],
+    [0, 5], [5, 6], [6, 7], [7, 8],
+    [5, 9], [9, 10], [10, 11], [11, 12],
+    [9, 13], [13, 14], [14, 15], [15, 16],
+    [13, 17], [17, 18], [18, 19], [19, 20],
+    [0, 17]
+  ];
+
+  function setText(id, text) {
+    const el = $(id);
+    if (el) el.textContent = text;
+  }
+
+  // ==========================================
+  // 1. CLOCK
+  // ==========================================
+
+  function initializeClock() {
+    const clock = $("clock");
+    const date = $("date");
+    if (!clock || !date) return;
+
+    function updateClock() {
+      const now = new Date();
+
+      clock.textContent = now.toLocaleTimeString("en-IN", {
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      date.textContent = now.toDateString().toUpperCase();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
+
+  // ==========================================
+  // 2. VOICE OUTPUT
+  // ==========================================
+
+  function speak(message) {
+    if (!voiceEnabled) return;
+
+    if (!window.speechSynthesis) {
+      console.warn("Speech synthesis unavailable.");
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.rate = 0.95;
+    speech.pitch = 0.85;
+    speech.volume = 1;
+
+    speech.onstart = () => {
+      const circle = $("voiceCircle");
+      if (circle) circle.classList.add("speaking");
+      setText("voiceStatus", "JARVIS SPEAKING");
+    };
+
+    speech.onend = () => {
+      const circle = $("voiceCircle");
+      if (circle) circle.classList.remove("speaking");
+      setText("voiceStatus", "VOICE SYSTEM READY");
+      // don't let the microphone hear JARVIS's own voice
+      ignoreUntil = Date.now() + 800;
+    };
+
+    window.speechSynthesis.speak(speech);
+  }
+
+  function respond(message, status) {
+    setText("output", "JARVIS: " + message);
+    if (status) setText("systemStatus", status);
+    speak(message);
+  }
+
+  function initializeVoice() {
+    const voiceToggle = $("voiceToggle");
+    const voiceTest = $("voiceTest");
+
+    if (voiceToggle) {
+      voiceToggle.addEventListener("click", () => {
+        voiceEnabled = !voiceEnabled;
+
+        voiceToggle.textContent = voiceEnabled
+          ? "🔇 DISABLE VOICE"
+          : "🔊 ENABLE VOICE";
+
+        setText(
+          "voiceStatus",
+          voiceEnabled ? "VOICE SYSTEM ACTIVE" : "VOICE SYSTEM MUTED"
+        );
+
+        if (voiceEnabled) {
+          speak("Good day, sir. JARVIS is online.");
+        } else if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+          const circle = $("voiceCircle");
+          if (circle) circle.classList.remove("speaking");
+        }
+      });
+    }
+
+    if (voiceTest) {
+      voiceTest.addEventListener("click", () => {
+        if (!voiceEnabled) {
+          respond("Please enable voice first, sir.");
+          return;
+        }
+        speak("Hello, sir. All systems are functioning normally.");
+      });
+    }
+  }
+
+  // ==========================================
+  // 3. EARTH MODULE
+  // ==========================================
+
+  function hideLoading() {
+    const loading = $("earth-loading");
+    if (loading) loading.style.display = "none";
+  }
+
+  function shortestAngle(angle) {
+    return Math.atan2(Math.sin(angle), Math.cos(angle));
+  }
+
+  function clampRotationX() {
+    if (!earth) return;
+    earth.rotation.x = Math.max(-1.3, Math.min(1.3, earth.rotation.x));
+  }
+
+  function loadEarthTexture(index) {
+    if (index >= TEXTURE_URLS.length) {
+      console.warn("All Earth texture URLs failed. Using plain blue globe.");
+      setText("earth-status", "TEXTURE OFFLINE - BASIC GLOBE ACTIVE");
+      return;
+    }
+
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin("anonymous");
+
+    loader.load(
+      TEXTURE_URLS[index],
+
+      (texture) => {
+        texture.encoding = THREE.sRGBEncoding;
+        earth.material.map = texture;
+        earth.material.color.set(0xffffff);
+        earth.material.needsUpdate = true;
+        setText("earth-status", "AUTO ROTATION ACTIVE");
+        console.log("JARVIS: Earth texture loaded from", TEXTURE_URLS[index]);
+      },
+
+      undefined,
+
+      (error) => {
+        console.warn("Earth texture failed:", TEXTURE_URLS[index], error);
+        loadEarthTexture(index + 1);
+      }
+    );
+  }
+
+  function resizeEarth() {
+    const container = $("earth-container");
+    if (!renderer || !camera || !container) return;
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    if (width === 0 || height === 0) return;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  }
+
+  function animateEarth(time) {
+    requestAnimationFrame(animateEarth);
+
+    if (!renderer || !scene || !camera) return;
+
+    if (earth) {
+      if (focusTarget) {
+        // glide to a chosen location (earthquake lock-on)
+        const dy = shortestAngle(focusTarget.y - earth.rotation.y);
+        const dx = focusTarget.x - earth.rotation.x;
+
+        earth.rotation.y += dy * 0.08;
+        earth.rotation.x += dx * 0.08;
+
+        if (Math.abs(dy) < 0.002 && Math.abs(dx) < 0.002) {
+          focusTarget = null;
+        }
+      } else if (rotating && !dragging && !handControlling) {
+        earth.rotation.y += 0.002;
+      }
+    }
+
+    // gently pulse the earthquake markers
+    if (quakesVisible && quakeMarkers.length) {
+      const t = (time || 0) / 1000;
+
+      for (let i = 0; i < quakeMarkers.length; i++) {
+        const marker = quakeMarkers[i];
+        const pulse = 1 + 0.3 * Math.sin(t * 3 + marker.userData.phase);
+        marker.scale.setScalar(marker.userData.size * pulse);
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  function initializeEarth() {
+    const container = $("earth-container");
+
+    if (!container) {
+      console.error("Earth container not found.");
+      return;
+    }
+
+    if (!window.THREE) {
+      setText("earth-loading", "3D ENGINE NOT LOADED");
+      console.error("Three.js unavailable. Check the CDN script tag.");
+      return;
+    }
+
+    try {
+      const width = container.clientWidth || 300;
+      const height = container.clientHeight || 300;
+
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      camera.position.set(0, 0, DEFAULT_CAMERA_Z);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      container.appendChild(renderer.domElement);
+
+      // LIGHTING
+      scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+
+      const sunlight = new THREE.PointLight(0x9fe6ff, 1.6);
+      sunlight.position.set(3, 2, 4);
+      scene.add(sunlight);
+
+      // EARTH (blue globe first, texture is applied when it arrives)
+      earth = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 64, 64),
+        new THREE.MeshStandardMaterial({
+          color: 0x1688cc,
+          roughness: 1,
+          metalness: 0
+        })
+      );
+      scene.add(earth);
+
+      // ATMOSPHERE
+      atmosphere = new THREE.Mesh(
+        new THREE.SphereGeometry(1.075, 64, 64),
+        new THREE.MeshBasicMaterial({
+          color: 0x168bff,
+          transparent: true,
+          opacity: 0.16,
+          side: THREE.BackSide
+        })
+      );
+      scene.add(atmosphere);
+
+      animateEarth();
+      hideLoading();
+      setText("earth-status", "LOADING EARTH TEXTURE...");
+      loadEarthTexture(0);
+
+      // TOUCH / MOUSE ROTATION
+      let previousX = 0;
+      let previousY = 0;
+      const canvas = renderer.domElement;
+      canvas.style.touchAction = "none";
+
+      canvas.addEventListener("pointerdown", (event) => {
+        dragging = true;
+        focusTarget = null;
+        previousX = event.clientX;
+        previousY = event.clientY;
+        try { canvas.setPointerCapture(event.pointerId); } catch (e) {}
+      });
+
+      canvas.addEventListener("pointermove", (event) => {
+        if (!dragging || !earth) return;
+
+        const dx = event.clientX - previousX;
+        const dy = event.clientY - previousY;
+
+        earth.rotation.y += dx * 0.008;
+        earth.rotation.x += dy * 0.008;
+        clampRotationX();
+
+        previousX = event.clientX;
+        previousY = event.clientY;
+      });
+
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      // WHEEL ZOOM
+      canvas.addEventListener("wheel", (event) => {
+        event.preventDefault();
+        zoomEarth(event.deltaY * 0.003);
+      }, { passive: false });
+
+      // AUTO ROTATE BUTTON
+      const rotateButton = $("rotate-earth");
+      if (rotateButton) {
+        rotateButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          rotating = !rotating;
+          focusTarget = null;
+          setText(
+            "earth-status",
+            rotating ? "AUTO ROTATION ACTIVE" : "ROTATION PAUSED"
+          );
+        });
+      }
+
+      // RESET BUTTON
+      const resetButton = $("reset-earth");
+      if (resetButton) {
+        resetButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          resetEarth();
+        });
+      }
+
+      // RESIZE
+      if (window.ResizeObserver) {
+        new ResizeObserver(resizeEarth).observe(container);
+      } else {
+        window.addEventListener("resize", resizeEarth);
+      }
+
+      console.log("JARVIS: Earth module initialized.");
+
+    } catch (error) {
+      console.error("Earth initialization error:", error);
+      const loading = $("earth-loading");
+      if (loading) loading.style.display = "grid";
+      setText("earth-loading", "EARTH MODULE ERROR (WebGL?)");
+    }
+  }
+
+  // ==========================================
+  // 4. EARTH CONTROL FUNCTIONS
+  // ==========================================
+
+  function activateEarth() {
+    rotating = true;
+    focusTarget = null;
+    setText("earth-status", "GLOBAL MONITORING ACTIVE");
+    respond("Earth monitoring module activated, sir.", "EARTH MODULE ACTIVE");
+  }
+
+  function pauseEarth() {
+    rotating = false;
+    setText("earth-status", "ROTATION PAUSED");
+    respond("Earth rotation paused, sir.", "ROTATION PAUSED");
+  }
+
+  function toggleRotation() {
+    if (rotating) {
+      pauseEarth();
+    } else {
+      activateEarth();
+    }
+  }
+
+  function resetEarth() {
+    if (earth) earth.rotation.set(0, 0, 0);
+    if (camera) camera.position.set(0, 0, DEFAULT_CAMERA_Z);
+    rotating = true;
+    focusTarget = null;
+    setText("earth-status", "AUTO ROTATION ACTIVE");
+  }
+
+  function zoomEarth(amount) {
+    if (!camera) return;
+    camera.position.z = Math.max(
+      MIN_ZOOM,
+      Math.min(MAX_ZOOM, camera.position.z + amount)
+    );
+  }
+
+  // ==========================================
+  // 5. LIVE EARTHQUAKE DATA (USGS)
+  // ==========================================
+
+  // Converts latitude / longitude to a point on the globe.
+  // Matches the way three.js wraps an equirectangular texture.
+  function latLonToVector3(lat, lon, radius) {
+    const phi = (90 - lat) * Math.PI / 180;
+    const theta = (lon + 180) * Math.PI / 180;
+
+    return new THREE.Vector3(
+      -radius * Math.sin(phi) * Math.cos(theta),
+      radius * Math.cos(phi),
+      radius * Math.sin(phi) * Math.sin(theta)
+    );
+  }
+
+  function magColor(magnitude) {
+    if (magnitude >= 5) return 0xff3b3b;
+    if (magnitude >= 3.5) return 0xff8a2a;
+    return 0xffd84a;
+  }
+
+  function magColorCss(magnitude) {
+    return "#" + magColor(magnitude).toString(16).padStart(6, "0");
+  }
+
+  function timeAgo(timestamp) {
+    const minutes = Math.round((Date.now() - timestamp) / 60000);
+
+    if (minutes < 1) return "just now";
+    if (minutes < 60) return minutes + " min ago";
+
+    return Math.floor(minutes / 60) + " h ago";
+  }
+
+  function disposeQuakeMarkers() {
+    if (quakeGroup && earth) earth.remove(quakeGroup);
+
+    if (quakeAssets) {
+      quakeAssets.geometry.dispose();
+      Object.values(quakeAssets.materials).forEach((m) => m.dispose());
+    }
+
+    quakeGroup = null;
+    quakeAssets = null;
+    quakeMarkers = [];
+  }
+
+  function buildQuakeMarkers() {
+    disposeQuakeMarkers();
+
+    if (!earth || !window.THREE) return;
+
+    quakeGroup = new THREE.Group();
+    quakeGroup.visible = quakesVisible;
+
+    const geometry = new THREE.SphereGeometry(1, 8, 8);
+    const materials = {};
+
+    quakes.forEach((quake) => {
+      const color = magColor(quake.mag);
+
+      if (!materials[color]) {
+        materials[color] = new THREE.MeshBasicMaterial({ color: color });
+      }
+
+      const marker = new THREE.Mesh(geometry, materials[color]);
+      const size = 0.008 + Math.max(quake.mag, 0) * 0.0035;
+
+      marker.position.copy(latLonToVector3(quake.lat, quake.lon, 1.012));
+      marker.scale.setScalar(size);
+      marker.userData.size = size;
+      marker.userData.phase = Math.random() * Math.PI * 2;
+
+      quakeGroup.add(marker);
+      quakeMarkers.push(marker);
+    });
+
+    quakeAssets = { geometry: geometry, materials: materials };
+    earth.add(quakeGroup);
+  }
+
+  function renderQuakeList() {
+    const list = $("quakeList");
+    if (!list) return;
+
+    list.textContent = "";
+
+    if (!quakes.length) {
+      setText("quakeSummary", "NO EARTHQUAKES M2.5+ REPORTED IN THE LAST 24 HOURS");
+      return;
+    }
+
+    setText(
+      "quakeSummary",
+      quakes.length + " EARTHQUAKES · LAST 24H · STRONGEST M" +
+        quakes[0].mag.toFixed(1)
+    );
+
+    quakes.slice(0, 6).forEach((quake) => {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "quake-item";
+
+      const badge = document.createElement("span");
+      badge.className = "quake-mag";
+      badge.textContent = quake.mag.toFixed(1);
+      badge.style.color = magColorCss(quake.mag);
+      badge.style.borderColor = magColorCss(quake.mag);
+
+      const place = document.createElement("span");
+      place.className = "quake-place";
+      place.textContent = quake.place;
+
+      const when = document.createElement("span");
+      when.className = "quake-time";
+      when.textContent = timeAgo(quake.time);
+
+      row.append(badge, place, when);
+      row.addEventListener("click", () => focusQuake(quake));
+
+      list.appendChild(row);
+    });
+  }
+
+  async function loadQuakes() {
+    setText("quakeUpdated", "CONTACTING USGS...");
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+
+      const response = await fetch(QUAKE_URL, {
+        signal: controller.signal,
+        cache: "no-store"
+      });
+
+      clearTimeout(timer);
+
+      if (!response.ok) throw new Error("HTTP " + response.status);
+
+      const data = await response.json();
+
+      quakes = (data.features || [])
+        .filter((f) => {
+          return f && f.geometry && f.geometry.coordinates &&
+                 f.properties && typeof f.properties.mag === "number";
+        })
+        .map((f) => ({
+          id: f.id,
+          mag: f.properties.mag,
+          place: f.properties.place || "Unknown location",
+          time: f.properties.time,
+          lon: f.geometry.coordinates[0],
+          lat: f.geometry.coordinates[1]
+        }))
+        .sort((a, b) => b.mag - a.mag);
+
+      buildQuakeMarkers();
+      renderQuakeList();
+
+      setText(
+        "quakeUpdated",
+        "UPDATED " + new Date().toLocaleTimeString("en-IN", { hour12: false })
+      );
+
+      console.log("JARVIS: " + quakes.length + " earthquakes loaded.");
+
+    } catch (error) {
+      console.warn("Earthquake feed failed:", error);
+      setText("quakeSummary", "USGS FEED UNREACHABLE");
+      setText("quakeUpdated", "TAP REFRESH TO RETRY");
+    }
+}
+  function focusQuake(quake) {
+    if (!earth) return;
+
+    // Rotation that brings the point to the centre of the view.
+    const v = latLonToVector3(quake.lat, quake.lon, 1);
+    const horizontal = Math.hypot(v.x, v.z);
+
+    focusTarget = {
+      x: Math.atan2(v.y, horizontal),
+      y: Math.atan2(-v.x, v.z)
+    };
+
+    rotating = false;
+    handControlling = false;
+
+    if (camera) camera.position.z = Math.min(camera.position.z, 2.5);
+
+    setText(
+      "earth-status",
+      "LOCKED ON: M" + quake.mag.toFixed(1) + " " + quake.place.toUpperCase()
+    );
+  }
+
+  function quakeReport() {
+    if (!quakes.length) {
+      return "Seismic data is not available yet, sir.";
+    }
+
+    return quakes.length +
+      " earthquakes of magnitude 2.5 or higher in the last 24 hours. " +
+      "The strongest is magnitude " + quakes[0].mag.toFixed(1) +
+      ", " + quakes[0].place + ".";
+  }
+
+  function initializeQuakes() {
+    const refresh = $("quakeRefresh");
+    const toggle = $("quakeToggle");
+
+    if (refresh) refresh.addEventListener("click", loadQuakes);
+
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        quakesVisible = !quakesVisible;
+        if (quakeGroup) quakeGroup.visible = quakesVisible;
+
+        toggle.textContent = quakesVisible
+          ? "◉ HIDE MARKERS"
+          : "○ SHOW MARKERS";
+      });
+    }
+
+    loadQuakes();
+    setInterval(loadQuakes, QUAKE_REFRESH_MS);
+  }
+
+// ==========================================
+// 6. COMMAND CENTER
+// ==========================================
+
+
+  function initializeCommands() {
+    const commands = {
+      earth: () => activateEarth(),
+
+      scan: () => respond(
+        "System diagnostics complete. All modules operational.",
+        "DIAGNOSTICS COMPLETE"
+      ),
+
+      status: () => respond(
+        "JARVIS is online. Systems functioning normally.",
+        "ALL SYSTEMS OPERATIONAL"
+      ),
+
+      standby: () => {
+        rotating = false;
+        setText("earth-status", "ROTATION PAUSED");
+        respond(
+          "Entering standby mode. Awaiting your next command, sir.",
+          "STANDBY MODE"
+        );
+      },
+
+      reactor: () => respond(
+        "Arc Reactor visualisation is running at full power.",
+        "REACTOR ACTIVE"
+      ),
+
+      quakes: () => respond(quakeReport(), "SEISMIC REPORT"),
+
+      strongest: () => {
+        if (!quakes.length) {
+          respond("Seismic data is not available yet, sir.");
+          return;
+        }
+
+        focusQuake(quakes[0]);
+
+        respond(
+          "Locking on to the strongest earthquake. Magnitude " +
+            quakes[0].mag.toFixed(1) + ", " + quakes[0].place + ".",
+          "TARGET LOCKED"
+        );
+      },
+
+      help: () => respond(
+        "Voice commands: earth scan, earthquakes, strongest earthquake, zoom in, zoom out, reset, pause, resume, start camera, stop camera, and what time is it.",
+        "HELP MODULE ACTIVE"
+      )
+    };
+
+    commandHandlers = commands;
+
+    document.querySelectorAll("[data-command]").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        const command = button.dataset.command;
+        console.log("JARVIS COMMAND:", command);
+
+        if (commands[command]) {
+          commands[command]();
+        } else {
+          respond("Command not recognized, sir.");
+        }
+      });
+    });
+  }
+
+  //==========================================
+  // 7. MEDIAPIPE HAND TRACKING
+  // ==========================================
+
+  async function initializeHandTracking() {
+    if (handLandmarker) return;
+
+    console.log("Loading MediaPipe...");
+
+    const vision = await import(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"
+    );
+
+    const fileset = await vision.FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+
+    handLandmarker = await vision.HandLandmarker.createFromOptions(fileset, {
+      baseOptions: {
+        modelAssetPath:
+          "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+        delegate: "CPU"
+      },
+      runningMode: "VIDEO",
+      numHands: 2
+    });
+
+    console.log("MediaPipe loaded.");
+  }
+
+  // ==========================================
+  // 8. CAMERA
+  // ==========================================
+
+  async function startCamera() {
+    if (cameraActive) {
+      console.log("Camera already active.");
+      return;
+    }
+
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Camera requires HTTPS and browser support.");
+      }
+
+      setText("gestureStatus", "CONNECTING TO CAMERA...");
+
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          facingMode: "user",
+          width: { ideal: 640 },
+          height: { ideal: 480 }
+        }
+      });
+
+      video.srcObject = cameraStream;
+      await video.play();
+
+      cameraActive = true;
+      lastVideoTime = -1;
+      resetHandState();
+
+      const placeholder = $("cameraPlaceholder");
+      if (placeholder) placeholder.style.display = "none";
+
+      setText("visionIndicator", "ONLINE");
+      setText("gestureStatus", "CAMERA ACTIVE - LOADING AI");
+
+      const track = cameraStream.getVideoTracks()[0];
+      track.onended = () => {
+        console.error("Camera track ended.");
+        cameraActive = false;
+        detecting = false;
+        setText("gestureStatus", "CAMERA DISCONNECTED");
+      };
+
+      // Load the AI separately so the camera keeps working if it fails.
+      try {
+        await initializeHandTracking();
+
+        detecting = true;
+        setText("gestureStatus", "HAND TRACKING ACTIVE");
+        setText("gestureOutput", "Show your hand to JARVIS.");
+
+        requestAnimationFrame(detectHands);
+        speak("Vision system activated, sir.");
+
+      } catch (modelError) {
+        console.error("Hand tracking error:", modelError);
+        setText("gestureStatus", "CAMERA ONLINE - AI MODEL FAILED");
+      }
+
+    } catch (error) {
+      console.error("Camera error:", error);
+      setText("gestureStatus", "CAMERA ERROR: " + error.message);
+    }
+  }
+
+  function stopCamera() {
+    detecting = false;
+    cameraActive = false;
+
+    if (cameraStream) {
+      cameraStream.getTracks().forEach((track) => track.stop());
+      cameraStream = null;
+    }
+
+    if (video) video.srcObject = null;
+
+    const placeholder = $("cameraPlaceholder");
+    if (placeholder) placeholder.style.display = "grid";
+
+    setText("visionIndicator", "OFFLINE");
+    setText("gestureStatus", "CAMERA STANDBY");
+    setText("gestureOutput", "No gesture detected");
+
+    resetHandState();
+    clearHands();
+    lastVideoTime = -1;
+
+    console.log("JARVIS: Camera stopped.");
+  }
+
+  //  ==========================================
+  // 9. GESTURE RECOGNITION
+  // ==========================================
+
+  function dist2(a, b) {
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+
+  function palmCenter(lm) {
+    const ids = [0, 5, 9, 13, 17];
+    let x = 0;
+    let y = 0;
+
+    ids.forEach((i) => {
+      x += lm[i].x;
+      y += lm[i].y;
+    });
+
+    return { x: x / ids.length, y: y / ids.length };
+  }
+
+  // A finger counts as extended when its tip is clearly farther from the
+  // wrist than its middle joint. This works at any hand angle.
+  function isExtended(lm, tip, pip) {
+    return dist2(lm[tip], lm[0]) > dist2(lm[pip], lm[0]) * 1.08;
+  }
+
+  function classifyHand(lm) {
+    const handSize = dist2(lm[0], lm[9]) || 0.001;
+    const pinchRatio = dist2(lm[4], lm[8]) / handSize;
+
+    // Two thresholds stop the pinch from flickering on and off.
+    if (pinchActive) {
+      if (pinchRatio > 0.38) pinchActive = false;
+    } else if (pinchRatio < 0.22) {
+      pinchActive = true;
+    }
+
+    if (pinchActive) return "PINCH";
+
+    const index = isExtended(lm, 8, 6);
+    const middle = isExtended(lm, 12, 10);
+    const ring = isExtended(lm, 16, 14);
+    const pinky = isExtended(lm, 20, 18);
+
+    const count = [index, middle, ring, pinky].filter(Boolean).length;
+
+    if (count === 4) return "OPEN PALM";
+    if (count === 0) return "FIST";
+    if (index && middle && !ring && !pinky) return "PEACE";
+    if (index && !middle && !ring && !pinky) return "POINT";
+
+    return "HAND DETECTED";
+  }
+
+  // A gesture only counts once it has been steady for a few frames.
+  function confirmGesture(raw) {
+    if (raw === candidateGesture) {
+      candidateFrames++;
+    } else {
+      candidateGesture = raw;
+      candidateFrames = 1;
+    }
+
+    if (candidateFrames >= STABLE_FRAMES && raw !== confirmedGesture) {
+      confirmedGesture = raw;
+      return true;
+    }
+
+    return false;
+  }
+
+  // Averages each landmark with the previous frame to remove jitter.
+  function smoothHands(rawHands) {
+    const result = rawHands.map((hand, index) => {
+      const previous = smoothedHands[index];
+
+      if (!previous || previous.length !== hand.length) {
+        return hand.map((p) => ({ x: p.x, y: p.y, z: p.z }));
+      }
+
+      return hand.map((p, j) => ({
+        x: previous[j].x + (p.x - previous[j].x) * SMOOTHING,
+        y: previous[j].y + (p.y - previous[j].y) * SMOOTHING,
+        z: previous[j].z + (p.z - previous[j].z) * SMOOTHING
+      }));
+    });
+
+    smoothedHands = result;
+    return result;
+  }
+
+  function resetHandState() {
+    smoothedHands = [];
+    pinchActive = false;
+    candidateGesture = "";
+    candidateFrames = 0;
+    confirmedGesture = "";
+    prevPalm = null;
+    prevTwoHandDistance = null;
+    handControlling = false;
+  }
+
+  // ==========================================
+  // 10. HAND OVERLAY (skeleton drawn on the video)
+  // ==========================================
+
+  function clearHands() {
+    if (!handCanvas || !handCtx) return;
+    handCtx.clearRect(0, 0, handCanvas.width, handCanvas.height);
+  }
+
+  function drawHands(hands) {
+    if (!handCanvas || !handCtx || !video) return;
+
+    const cw = handCanvas.clientWidth;
+    const ch = handCanvas.clientHeight;
+
+    if (handCanvas.width !== cw || handCanvas.height !== ch) {
+      handCanvas.width = cw;
+      handCanvas.height = ch;
+    }
+
+    handCtx.clearRect(0, 0, cw, ch);
+
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+    if (!vw || !vh) return;
+
+    // The video uses object-fit: cover, so map points the same way.
+    const scale = Math.max(cw / vw, ch / vh);
+    const offsetX = (cw - vw * scale) / 2;
+    const offsetY = (ch - vh * scale) / 2;
+
+    const toPoint = (p) => ({
+      x: p.x * vw * scale + offsetX,
+      y: p.y * vh * scale + offsetY
+    });
+
+    handCtx.lineWidth = 2;
+    handCtx.strokeStyle = "rgba(80, 255, 173, 0.85)";
+    handCtx.fillStyle = "#7ceeff";
+
+    hands.forEach((lm) => {
+      HAND_CONNECTIONS.forEach((pair) => {
+        const a = toPoint(lm[pair[0]]);
+        const b = toPoint(lm[pair[1]]);
+
+        handCtx.beginPath();
+        handCtx.moveTo(a.x, a.y);
+        handCtx.lineTo(b.x, b.y);
+        handCtx.stroke();
+      });
+
+      lm.forEach((point) => {
+        const p = toPoint(point);
+
+        handCtx.beginPath();
+        handCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        handCtx.fill();
+      });
+    });
+  }
+
+  // ==========================================
+  // 11. GESTURE ACTIONS
+  // ==========================================
+
+  const GESTURE_HINTS = {
+    "OPEN PALM": "OPEN PALM: MOVE YOUR HAND TO SPIN THE EARTH",
+    "FIST": "FIST: ROTATION TOGGLED",
+    "PINCH": "PINCH: MOVE UP TO ZOOM IN, DOWN TO ZOOM OUT",
+    "PEACE": "PEACE SIGN: VIEW RESET",
+    "POINT": "POINTING",
+    "HAND DETECTED": "HAND DETECTED"
+  };
+
+  function processHands(rawHands) {
+    const hands = smoothHands(rawHands);
+    drawHands(hands);
+
+    // ---- Two hands: spread apart to zoom in, bring together to zoom out
+    if (hands.length >= 2) {
+      const a = palmCenter(hands[0]);
+      const b = palmCenter(hands[1]);
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+
+      if (prevTwoHandDistance !== null) {
+        zoomEarth(-(distance - prevTwoHandDistance) * 5);
+      }
+
+      prevTwoHandDistance = distance;
+      prevPalm = null;
+      candidateGesture = "";
+      candidateFrames = 0;
+      confirmedGesture = "TWO HANDS";
+      handControlling = true;
+      focusTarget = null;
+
+      setText("gestureOutput", "TWO HANDS");
+      setText("gestureStatus", "SPREAD HANDS TO ZOOM IN, BRING TOGETHER TO ZOOM OUT");
+      return;
+    }
+
+    prevTwoHandDistance = null;
+
+    // ---- One hand
+    const lm = hands[0];
+    const raw = classifyHand(lm);
+    const changed = confirmGesture(raw);
+    const gesture = confirmedGesture;
+    const palm = palmCenter(lm);
+
+    handControlling = gesture === "OPEN PALM";
+
+    setText("gestureOutput", gesture || raw);
+
+    if (gesture === "OPEN PALM" && earth) {
+      focusTarget = null;
+
+      if (prevPalm) {
+        // The video is mirrored, so flip the horizontal direction.
+        const dx = -(palm.x - prevPalm.x);
+        const dy = palm.y - prevPalm.y;
+
+        earth.rotation.y += dx * 4;
+        earth.rotation.x += dy * 4;
+        clampRotationX();
+      }
+
+    } else if (gesture === "PINCH") {
+      if (prevPalm) {
+        zoomEarth((palm.y - prevPalm.y) * 5);
+      }
+    }
+
+    prevPalm = palm;
+
+    if (!changed) return;
+
+    setText("gestureStatus", GESTURE_HINTS[gesture] || gesture);
+
+    const now = Date.now();
+    if (now - lastActionTime < ACTION_COOLDOWN_MS) return;
+
+    if (gesture === "FIST") {
+      lastActionTime = now;
+      toggleRotation();
+    } else if (gesture === "PEACE") {
+      lastActionTime = now;
+      resetEarth();
+      respond("View reset, sir.", "VIEW RESET");
+    }
+  }
+
+  function handleNoHand() {
+    resetHandState();
+    clearHands();
+
+    setText("gestureOutput", "NO HAND DETECTED");
+    setText("gestureStatus", "SEARCHING FOR HAND");
+  }
+
+  // ==========================================
+  // 12. HAND TRACKING LOOP
+  // ==========================================
+
+  function detectHands() {
+    if (!detecting || !cameraActive || !handLandmarker) return;
+
+    if (video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+      lastVideoTime = video.currentTime;
+
+      try {
+        const results = handLandmarker.detectForVideo(video, performance.now());
+
+        if (results.landmarks && results.landmarks.length > 0) {
+          processHands(results.landmarks);
+        } else {
+          handleNoHand();
+        }
+
+      } catch (error) {
+        console.error("Hand detection error:", error);
+      }
+    }
+
+    requestAnimationFrame(detectHands);
+  }
+
+  //==========================================
+  // 13. VOICE COMMANDS (SPEECH RECOGNITION)
+  // ==========================================
+
+  // Order matters: more specific phrases come first.
+  const VOICE_RULES = [
+    {
+      test: /(stop|turn off|deactivate|close|disable).*(camera|vision)/,
+      run: () => {
+        stopCamera();
+        respond("Vision system deactivated, sir.", "VISION OFFLINE");
+      }
+    },
+    {
+      test: /(start|turn on|activate|open|enable).*(camera|vision)/,
+      run: () => {
+        respond("Activating vision system, sir.", "VISION STARTING");
+        startCamera();
+      }
+    },
+    {
+      test: /what.*time|the time|current time/,
+      run: () => {
+        const time = new Date().toLocaleTimeString("en-IN", {
+          hour: "numeric",
+          minute: "2-digit"
+        });
+        respond("The time is " + time + ", sir.");
+      }
+    },
+    {
+      test: /strongest|biggest|largest|lock on/,
+      run: () => commandHandlers.strongest && commandHandlers.strongest()
+    },
+    {
+      test: /earthquake|quake|seismic/,
+      run: () => commandHandlers.quakes && commandHandlers.quakes()
+    },
+    {
+      test: /zoom in|come closer|closer/,
+      run: () => {
+        zoomEarth(-0.4);
+        respond("Zooming in, sir.");
+      }
+    },
+    {
+      test: /zoom out|further|farther|back off/,
+      run: () => {
+        zoomEarth(0.4);
+        respond("Zooming out, sir.");
+      }
+    },
+    {
+      test: /reset/,
+      run: () => {
+        resetEarth();
+        respond("View reset, sir.", "VIEW RESET");
+      }
+    },
+    {
+      test: /resume|start rotat|auto rotat|spin|rotate/,
+      run: () => commandHandlers.earth && commandHandlers.earth()
+    },
+    {
+      test: /standby|stand by|pause|freeze|stop/,
+      run: () => commandHandlers.standby && commandHandlers.standby()
+    },
+    {
+      test: /earth|globe|global|world|planet/,
+      run: () => commandHandlers.earth && commandHandlers.earth()
+    },
+    {
+      test: /diagnos|scan/,
+      run: () => commandHandlers.scan && commandHandlers.scan()
+    },
+    {
+      test: /status|how are you|are you online|report/,
+      run: () => commandHandlers.status && commandHandlers.status()
+    },
+    {
+      test: /reactor|arc/,
+      run: () => commandHandlers.reactor && commandHandlers.reactor()
+    },
+    {
+      test: /help|commands|what can you do/,
+      run: () => commandHandlers.help && commandHandlers.help()
+    }
+  ];
+
+  function handleVoiceCommand(rawText) {
+    const text = rawText
+      .toLowerCase()
+      .replace(/\bjarvis\b/g, "")
+      .replace(/[^a-z0-9\s]/g, "")
+      .trim();
+
+    console.log("JARVIS VOICE:", text);
+
+    if (!text) {
+      respond("Yes, sir?");
+      return;
+    }
+
+    for (const rule of VOICE_RULES) {
+      if (rule.test.test(text)) {
+        rule.run();
+        return;
+      }
+    }
+
+    respond("I did not understand \"" + text + "\", sir. Say help for commands.");
+  }
+
+  function updateListenButton(isOn) {
+    const button = $("voiceListen");
+    if (!button) return;
+
+    button.classList.toggle("listening", isOn);
+    button.textContent = isOn ? "⏹ STOP LISTENING" : "🎙 START LISTENING";
+  }
+
+  function initializeVoiceCommands() {
+    const button = $("voiceListen");
+    if (!button) return;
+
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      button.disabled = true;
+      button.textContent = "🎙 NOT SUPPORTED";
+      setText("voiceHeard", "VOICE COMMANDS NEED CHROME, EDGE OR SAFARI");
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      updateListenButton(true);
+      setText("voiceHeard", "LISTENING... SAY A COMMAND");
+    };
+
+    recognition.onresult = (event) => {
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (!event.results[i].isFinal) continue;
+
+        const speaking =
+          window.speechSynthesis && window.speechSynthesis.speaking;
+
+        if (speaking || Date.now() < ignoreUntil) continue;
+
+        const transcript = event.results[i][0].transcript.trim();
+
+        setText("voiceHeard", "HEARD: \"" + transcript.toUpperCase() + "\"");
+        handleVoiceCommand(transcript);
+      }
+    };
+
+    recognition.onerror = (event) => {
+      console.warn("Speech recognition error:", event.error);
+
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        wantListening = false;
+        updateListenButton(false);
+        setText("voiceHeard", "MICROPHONE BLOCKED - ALLOW ACCESS AND RETRY");
+      } else if (event.error === "network") {
+        setText("voiceHeard", "NETWORK ERROR - SPEECH SERVICE UNREACHABLE");
+      }
+      // "no-speech" and "aborted" are normal; onend restarts listening.
+    };
+
+    recognition.onend = () => {
+      if (wantListening) {
+        // Browsers stop recognition after silence; restart it.
+        setTimeout(() => {
+          try { recognition.start(); } catch (error) {}
+        }, 300);
+      } else {
+        updateListenButton(false);
+        setText("voiceHeard", "VOICE COMMANDS OFF");
+      }
+    };
+
+    button.addEventListener("click", () => {
+      if (wantListening) {
+        wantListening = false;
+        recognition.stop();
+      } else {
+        wantListening = true;
+        try {
+          recognition.start();
+        } catch (error) {
+          console.warn("Recognition start failed:", error);
+        }
+      }
+    });
+  }
+
+  // ==========================================
+  // 14. STARTUP
+  // ==========================================
+
+  function initializeCameraButtons() {
+    video = $("cameraFeed");
+    handCanvas = $("handCanvas");
+    handCtx = handCanvas ? handCanvas.getContext("2d") : null;
+
+    const startButton = $("startCamera");
+    const stopButton = $("stopCamera");
+
+    if (startButton) startButton.addEventListener("click", startCamera);
+    if (stopButton) stopButton.addEventListener("click", stopCamera);
+  }
+
+  const startupErrors = [];
+
+  // One broken module must not stop the others from starting.
+  function safeInit(name, fn) {
+    try {
+      fn();
+    } catch (error) {
+      console.error("JARVIS " + name + " failed:", error);
+      startupErrors.push(name + ": " + (error && error.message ? error.message : error));
+    }
+  }
+
+  function startJarvis() {
+    safeInit("clock", initializeClock);
+    safeInit("voice", initializeVoice);
+    safeInit("commands", initializeCommands);
+    safeInit("camera buttons", initializeCameraButtons);
+    safeInit("voice commands", initializeVoiceCommands);
+    safeInit("earth", initializeEarth);
+    safeInit("earthquakes", initializeQuakes);
+
+    window.__jarvisReady = true;
+
+    if (startupErrors.length) {
+      setText("output", "STARTUP ERRORS - " + startupErrors.join(" | "));
+    } else {
+      console.log("JARVIS 2.0 online.");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startJarvis);
+  } else {
+    startJarvis();
+  }
+
+})();
+
+</script>
+
+
+<script>
+  // Register the PWA service worker when hosted on HTTPS or localhost.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch((error) => console.warn("JARVIS offline support unavailable:", error));
+    });
+  }
+</script>
+
+</body>
+</html>
